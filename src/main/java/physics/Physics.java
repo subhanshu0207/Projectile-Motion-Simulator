@@ -4,6 +4,8 @@ public class Physics {
 
     private CustomTime time;
 
+    private SimulationState simulationState;
+
     //All are in SI units
     private double initU;
     private double initAngle;
@@ -35,6 +37,9 @@ public class Physics {
         x = y = 0;
 
         time.reset();
+
+        simulationState = SimulationState.READY;
+
     }
 
     public void update() {
@@ -55,6 +60,8 @@ public class Physics {
 
             time.pause();
             y = -initH;
+
+            simulationState = SimulationState.PROJECTILE_LANDED;
 
         }
 
@@ -100,6 +107,10 @@ public class Physics {
         this.ballRadius = ballRadius;
     }
 
+    public void setSimulationState(SimulationState simulationState) {
+        this.simulationState = simulationState;
+    }
+
     public CustomTime getTime() {
         return time;
     }
@@ -118,6 +129,10 @@ public class Physics {
 
     public double[] getPos() {
         return new double[]{x, y};
+    }
+
+    public SimulationState getSimulationState() {
+        return simulationState;
     }
 
 }

@@ -1,3 +1,5 @@
+import view.SimFrame;
+
 import javax.swing.SwingUtilities;
 
 public class ProjectileSimulation {

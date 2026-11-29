@@ -15,6 +15,7 @@ public class SimPanel extends CardPanel {
         super(
                 SimColors.simPanelBg,
                 SimColors.border,
+                2, 2, 2, 2,
                 10,10,10, 10
         );
 
@@ -42,7 +43,7 @@ public class SimPanel extends CardPanel {
         //Translating origin as the center of ball
         double offset = 50;
         double originX = insets.left + offset;
-        double originY = getHeight() - insets.bottom - groundHeight - ppm * (physics.getBallRadius());
+        double originY = getHeight() - insets.bottom - groundHeight - ppm * (physics.getBallRadius() + physics.getInitH());
         g2.translate(originX, originY);
 
         //Drawing the ball
@@ -61,7 +62,7 @@ public class SimPanel extends CardPanel {
         //Drawing position(temp)
         g2.setColor(Color.green);
         g2.fill(new Ellipse2D.Double(
-                ppm * physics.getPos()[0] - 2.5,ppm * (-physics.getPos()[1] - physics.getInitH()) - 2.5,
+                ppm * physics.getPos()[0] - 2.5,ppm * -physics.getPos()[1] - 2.5,
                 5, 5
         ));
 
@@ -101,7 +102,7 @@ public class SimPanel extends CardPanel {
         double r = physics.getBallRadius();
 
         g2.fill(new Ellipse2D.Double(
-                ppm * (physics.getPos()[0] - r), ppm * (-physics.getPos()[1] - r - physics.getInitH()),
+                ppm * (physics.getPos()[0] - r), ppm * (-physics.getPos()[1] - r),
                 (2 * ppm * r), (2 * ppm * r)
         ));
 
@@ -115,7 +116,7 @@ public class SimPanel extends CardPanel {
         double towerWidth = 40;
 
         g2.fill(new RoundRectangle2D.Double(
-                -towerWidth / 2, -towerHeight + physics.getBallRadius() * ppm,
+                -towerWidth / 2, physics.getBallRadius() * ppm,
                 towerWidth, towerHeight,
                 10, 10
         ));

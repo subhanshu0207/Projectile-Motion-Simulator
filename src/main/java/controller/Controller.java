@@ -8,40 +8,42 @@ public class Controller {
 
     private Physics physics;
 
-    private Timer timer;
-
     private SimPanel simPanel;
+
+    private Timer timer;
 
     public Controller(Physics physics, SimPanel simPanel) {
         this.physics = physics;
         this.simPanel = simPanel;
-
-        timer = new Timer(8, e -> {
-            physics.update();
-            simPanel.repaint();
-        });
     }
 
     public void startSim() {
         physics.getTime().resume();
+        physics.setSimulationState(SimulationState.RUNNING);
         timer.start();
         simPanel.repaint();
     }
 
     public void pauseSim() {
         physics.getTime().pause();
+        physics.setSimulationState(SimulationState.PAUSED);
         timer.stop();
         simPanel.repaint();
     }
 
     public void resetSim() {
         physics.reset();
+        physics.setSimulationState(SimulationState.READY);
         timer.stop();
         simPanel.repaint();
     }
 
-    public void exitSim() {
-        System.exit(0);
+    public SimulationState getSimulationState() {
+        return physics.getSimulationState();
+    }
+
+    public void setTimer(Timer timer) {
+        this.timer = timer;
     }
 
 }
