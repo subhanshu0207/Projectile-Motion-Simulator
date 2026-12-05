@@ -18,4 +18,7 @@ public class SimColors {
     public static Color buttonHover = new Color(48, 59, 73);
     public static Color buttonFont = new Color(230, 237, 243);
 
+    //ControlPanel
+    public static Color controlPanelBg = new Color(3, 17, 44);
+
 }
