@@ -13,8 +13,6 @@ public class StatePanel extends CardPanel {
 
     public StatePanel(Controller controller) {
 
-        this.controller = controller;
-
         super(
                 SimColors.statePanelBg,
                 SimColors.border,
@@ -23,6 +21,8 @@ public class StatePanel extends CardPanel {
         );
         setPreferredSize(new Dimension(0, 45));
         setLayout(new FlowLayout(FlowLayout.LEADING, 10, 0));
+
+        this.controller = controller;
 
         addButtons();
 

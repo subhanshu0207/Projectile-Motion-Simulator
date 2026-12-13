@@ -1,6 +1,8 @@
 package utils;
 
 import javax.swing.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.plaf.basic.BasicSliderUI;
 import java.awt.*;
 
@@ -15,8 +17,8 @@ public class SliderPane extends JPanel {
             Color bg, Color labelFontCol, Color valueFontCol, Color unitFontCol, Color thumbColor, Color trackColor,
             String fontName,
             String labelTxt, String unitTxt,
-            double scale,
-            int min, int max, int value
+            int min, int max, int value,
+            double scale
     ) {
 
         setPreferredSize(dimension);
@@ -25,7 +27,7 @@ public class SliderPane extends JPanel {
 
         double heightFactor = (dimension.height / 70.0 + dimension.width / 250.0) / 2.0;
 
-        Font font = new Font(fontName, Font.BOLD, (int) (14 * heightFactor));
+        Font font = new Font(fontName, Font.BOLD, (int) (12 * heightFactor));
 
         label = new JLabel(labelTxt);
         label.setForeground(labelFontCol);
@@ -35,7 +37,7 @@ public class SliderPane extends JPanel {
         valueLabel.setForeground(valueFontCol);
         valueLabel.setFont(font);
 
-        unit = new JLabel(unitTxt);
+        unit = new JLabel(unitTxt + " ");
         unit.setForeground(unitFontCol);
         unit.setFont(font);
 
@@ -43,14 +45,6 @@ public class SliderPane extends JPanel {
                 getBackground(), thumbColor, trackColor,
                 min, max, value
         );
-
-        slider.addChangeListener(e -> {
-
-            double sliderValue = slider.getValue() * scale;
-            valueLabel.setText(String.valueOf(sliderValue));
-            slider.repaint();
-
-        });
 
         addComponents();
 
@@ -60,6 +54,19 @@ public class SliderPane extends JPanel {
 
     public double getSliderValue() {
         return slider.getValue() * scale;
+    }
+
+    public void updateValueLabel() {
+
+        double sliderValue = slider.getValue() * scale;
+        valueLabel.setText(String.format("%.1f", sliderValue));
+
+    }
+
+    public void addAction(ChangeListener changeListener) {
+
+        slider.addChangeListener(changeListener);
+
     }
 
     private void addComponents() {

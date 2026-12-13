@@ -15,6 +15,8 @@ public class Physics {
     private double timeScale;
     private double vx, vy;
     private double x, y;
+    private Vector velocityX, velocityY, velocityNet;
+    private Vector gravity;
 
     public Physics(double initU, double initAngle, double g, double initH, double ballRadius, double timeScale) {
         this.initU = initU;
@@ -25,16 +27,22 @@ public class Physics {
         this.timeScale = timeScale;
 
         time = new CustomTime();
+        time.pause();
         time.setTimeScale(timeScale);
-
         reset();
     }
 
     public void reset() {
+
         vx = initU * Math.cos(initAngle);
         vy = initU * Math.sin(initAngle);
 
         x = y = 0;
+
+        velocityX = new Vector(vx, 0);
+        velocityY = new Vector(Math.abs(vy), vy > 0 ? Math.toRadians(90) : -Math.toRadians(90));
+        velocityNet = new Vector(initU, initAngle);
+        gravity = new Vector(g, -Math.toRadians(90));
 
         time.reset();
 
@@ -55,6 +63,8 @@ public class Physics {
 
             vy -= g * dt;
 
+            updateVectors();
+
         }
         else {
 
@@ -64,6 +74,16 @@ public class Physics {
             simulationState = SimulationState.PROJECTILE_LANDED;
 
         }
+
+    }
+
+    private void updateVectors() {
+
+        velocityX.setMagnitude(vx);
+        velocityY.setMagnitude(Math.abs(vy));
+        velocityY.setAngle(vy > 0 ? Math.toRadians(90) : -Math.toRadians(90));
+        velocityNet.setMagnitude(Math.sqrt((vx * vx) + (vy * vy)));
+        velocityNet.setAngle(Math.atan2(vy, vx));
 
     }
 
@@ -119,6 +139,11 @@ public class Physics {
         return timeScale;
     }
 
+    public void setTimeScale(double timeScale) {
+        this.timeScale = timeScale;
+        time.setTimeScale(timeScale);
+    }
+
     public double getVx() {
         return vx;
     }
@@ -135,4 +160,19 @@ public class Physics {
         return simulationState;
     }
 
+    public Vector getVelocityX() {
+        return velocityX;
+    }
+
+    public Vector getVelocityY() {
+        return velocityY;
+    }
+
+    public Vector getVelocityNet() {
+        return velocityNet;
+    }
+
+    public Vector getGravity() {
+        return gravity;
+    }
 }

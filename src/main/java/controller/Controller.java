@@ -38,6 +38,50 @@ public class Controller {
         simPanel.repaint();
     }
 
+    public void setInitialVelocity(double initialVelocity) {
+        physics.setInitU(initialVelocity);
+        physics.reset();
+        simPanel.repaint();
+    }
+
+    public void setInitialAngle(double initialAngle) {
+        physics.setInitAngle(Math.toRadians(initialAngle));
+        physics.reset();
+        simPanel.repaint();
+    }
+
+    public void setInitialHeight(double initialHeight) {
+        physics.setInitH(initialHeight);
+        physics.reset();
+        simPanel.repaint();
+    }
+
+    public void setGravAcc(double gravAcc) {
+        physics.setG(gravAcc);
+        physics.reset();
+        simPanel.repaint();
+    }
+
+    public void setTimeScale(double timeScale) {
+        physics.setTimeScale(timeScale);
+        simPanel.repaint();
+    }
+
+    public void showVelocityCompoVectors(boolean showVelocityCompoVectors) {
+        simPanel.setShowVelocityCompoVector(showVelocityCompoVectors);
+        simPanel.repaint();
+    }
+
+    public void showVelocityNetVectors(boolean showVelocityNetVectors) {
+        simPanel.setShowVelocityNetVector(showVelocityNetVectors);
+        simPanel.repaint();
+    }
+
+    public void showGravVectors(boolean showGravVectors) {
+        simPanel.setShowGravVector(showGravVectors);
+        simPanel.repaint();
+    }
+
     public SimulationState getSimulationState() {
         return physics.getSimulationState();
     }
@@ -45,5 +89,5 @@ public class Controller {
     public void setTimer(Timer timer) {
         this.timer = timer;
     }
-
+    
 }

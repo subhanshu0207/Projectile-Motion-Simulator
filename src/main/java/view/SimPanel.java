@@ -1,5 +1,6 @@
 package view;
 
+import org.scilab.forge.jlatexmath.TeXIcon;
 import physics.Physics;
 import utils.*;
 import java.awt.*;
@@ -9,7 +10,14 @@ public class SimPanel extends CardPanel {
 
     private final Physics physics;
 
-    private final double ppm = 20;
+    private final double ppm = 15;
+
+    private boolean showGravVector, showVelocityCompoVector, showVelocityNetVector;
+
+    private TeXIcon gravityLabel = Latex.convertToTeXIcon("\\vec{a_y}", 15);
+    private TeXIcon vxLabel = Latex.convertToTeXIcon("\\vec{v_x}", 15);
+    private TeXIcon vyLabel = Latex.convertToTeXIcon("\\vec{v_y}", 15);
+    private TeXIcon vNetLabel = Latex.convertToTeXIcon("\\vec{v_{net}}", 15);
 
     public SimPanel(Physics physics) {
         super(
@@ -20,6 +28,9 @@ public class SimPanel extends CardPanel {
         );
 
         this.physics = physics;
+
+        showGravVector = showVelocityCompoVector = showVelocityNetVector = false;
+
     }
 
     @Override
@@ -46,11 +57,14 @@ public class SimPanel extends CardPanel {
         double originY = getHeight() - insets.bottom - groundHeight - ppm * (physics.getBallRadius() + physics.getInitH());
         g2.translate(originX, originY);
 
+        //Drawing the tower
+        drawTower(g2);
+
         //Drawing the ball
         drawBall(g2);
 
-        //Drawing the tower
-        drawTower(g2);
+        //Drawing Vectors
+        drawVectors(g2);
 
         //Drawing origin(temp)
         g2.setColor(Color.red);
@@ -123,4 +137,81 @@ public class SimPanel extends CardPanel {
 
     }
 
+    private void drawVectors(Graphics2D g2) {
+
+        if(showGravVector)
+            drawGravityVector(g2);
+        if(showVelocityCompoVector) {
+            drawVelocityXVector(g2);
+            drawVelocityYVector(g2);
+        }
+        if(showVelocityNetVector)
+            drawVelocityNetVector(g2);
+
+    }
+
+    private void drawGravityVector(Graphics2D g2) {
+
+        VectorRenderer.drawVector(
+                g2,
+                SimColors.gravAcc,
+                new BasicStroke(4, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND),
+                physics.getGravity(), gravityLabel,
+                (physics.getPos()[0] * ppm), (-physics.getPos()[1] * ppm),
+                5, ppm / 4
+        );
+
+    }
+
+    private void drawVelocityXVector(Graphics2D g2) {
+
+        VectorRenderer.drawVector(
+                g2,
+                SimColors.velocityComp,
+                new BasicStroke(4, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND),
+                physics.getVelocityX(), vxLabel,
+                (physics.getPos()[0] * ppm), (-physics.getPos()[1] * ppm),
+                5, ppm / 4
+        );
+
+    }
+
+    private void drawVelocityYVector(Graphics2D g2) {
+
+        VectorRenderer.drawVector(
+                g2,
+                SimColors.velocityComp,
+                new BasicStroke(4, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND),
+                physics.getVelocityY(), vyLabel,
+                (physics.getPos()[0] * ppm), (-physics.getPos()[1] * ppm),
+                5, ppm / 4
+        );
+
+    }
+
+    private void drawVelocityNetVector(Graphics2D g2) {
+
+        VectorRenderer.drawVector(
+                g2,
+                SimColors.initVelocity,
+                new BasicStroke(4, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND),
+                physics.getVelocityNet(), vNetLabel,
+                (physics.getPos()[0] * ppm), (-physics.getPos()[1] * ppm),
+                5, ppm / 4
+        );
+
+    }
+
+
+    public void setShowGravVector(boolean showGravVector) {
+        this.showGravVector = showGravVector;
+    }
+
+    public void setShowVelocityCompoVector(boolean showVelocityCompoVector) {
+        this.showVelocityCompoVector = showVelocityCompoVector;
+    }
+
+    public void setShowVelocityNetVector(boolean showVelocityNetVector) {
+        this.showVelocityNetVector = showVelocityNetVector;
+    }
 }

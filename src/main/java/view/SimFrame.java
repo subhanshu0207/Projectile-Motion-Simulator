@@ -8,13 +8,13 @@ import java.awt.BorderLayout;
 public class SimFrame extends JFrame {
     public SimFrame() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1200, 700);
         setTitle("Projectile Motion Simulator");
 
-        Physics physics = new Physics(20, Math.toRadians(45),9.81,0,.6,1);
+        Physics physics = new Physics(10, Math.toRadians(45),9.8,0,.6,1);
         SimPanel simPanel = new SimPanel(physics);
         Controller controller = new Controller(physics, simPanel);
 
+        ControlPanel controlPanel = new ControlPanel(controller);
         StatePanel statePanel = new StatePanel(controller);
 
         Timer timer = new Timer(8, e -> {
@@ -27,8 +27,10 @@ public class SimFrame extends JFrame {
 
         add(simPanel);
         add(statePanel, BorderLayout.NORTH);
+        add(controlPanel, BorderLayout.EAST);
 
         setLocationRelativeTo(null);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         setVisible(true);
     }
 }
